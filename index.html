@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>/logs — Terms of Use & Privacy Policy</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f9fafb;
+      color: #374151;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page { min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* ─── Header ─── */
+    .header {
+      background: white;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-icon {
+      width: 32px; height: 32px;
+      background: #1a1a2e;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 14px; font-weight: 700; font-family: monospace;
+    }
+    .logo-text { color: #1a1a2e; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+
+    .nav { display: flex; gap: 4px; }
+    .tab-btn {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 6px;
+      font-size: 14px; font-weight: 500;
+      border: none; cursor: pointer;
+      transition: all 0.15s ease;
+      background: transparent;
+      color: #6b7280;
+    }
+    .tab-btn:hover { color: #374151; background: #f3f4f6; }
+    .tab-btn.active { background: #1a1a2e; color: white; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .tab-btn svg { width: 16px; height: 16px; }
+    .tab-label { display: none; }
+    @media (min-width: 640px) { .tab-label { display: inline; } }
+
+    /* ─── Main ─── */
+    .main { flex: 1; }
+    .content-wrap {
+      max-width: 896px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+    @media (min-width: 640px) { .content-wrap { padding: 3rem 1.5rem; } }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; animation: fadeUp 0.2s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── Hero ─── */
+    .hero { margin-bottom: 2.5rem; }
+    .hero-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .hero-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .hero-icon svg { width: 20px; height: 20px; }
+    .hero-icon.amber  { background: #fffbeb; border: 1px solid #fde68a; color: #d97706; }
+    .hero-icon.green  { background: #ecfdf5; border: 1px solid #a7f3d0; color: #059669; }
+    .hero-title { font-size: 24px; font-weight: 700; color: #1a1a2e; letter-spacing: -0.02em; }
+    @media (min-width: 640px) { .hero-title { font-size: 30px; } }
+    .hero-date { font-size: 14px; color: #9ca3af; }
+
+    .callout {
+      border-radius: 12px; padding: 16px; margin-top: 16px;
+      font-size: 14px; line-height: 1.6;
+    }
+    .callout.amber  { background: #fffbeb; border: 1px solid rgba(253,224,71,0.6); color: rgba(120,53,15,0.8); }
+    .callout.green  { background: #ecfdf5; border: 1px solid rgba(167,243,208,0.6); color: rgba(6,78,59,0.8); }
+    .callout.red    { background: #fef2f2; border: 1px solid rgba(252,165,165,0.6); color: rgba(153,27,27,0.9); }
+
+    /* ─── Sections ─── */
+    .article { display: flex; flex-direction: column; gap: 2.5rem; }
+    .divider { border: none; border-top: 1px solid #e5e7eb; }
+
+    .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .section-num {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; flex-shrink: 0;
+    }
+    .section-num.default { background: #f3f4f6; color: #4b5563; }
+    .section-num.highlight { background: #fee2e2; color: #b91c1c; }
+    .section-title { font-size: 18px; font-weight: 600; color: #1a1a2e; }
+
+    .section-body { padding-left: 40px; font-size: 14px; color: #4b5563; line-height: 1.7; }
+    .section-body p { margin-top: 8px; }
+    .section-body p:first-child { margin-top: 0; }
+    .section-body strong { color: #1a1a2e; }
+
+    .bullet-list { list-style: none; padding: 0; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+    .bullet-list li { display: flex; gap: 10px; }
+    .bullet-list li::before { content: '•'; color: #d1d5db; flex-shrink: 0; margin-top: 2px; }
+
+    .notice-box { border-radius: 8px; padding: 16px; margin-top: 16px; }
+    .notice-box.red { background: #fef2f2; border: 1px solid rgba(252,165,165,0.6); }
+    .notice-box p { font-size: 14px; color: rgba(153,27,27,0.9); line-height: 1.6; margin: 0 !important; }
+    .notice-box strong { color: #991b1b; }
+
+    /* ─── Footer ─── */
+    .footer {
+      background: white;
+      border-top: 1px solid #e5e7eb;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 896px; margin: 0 auto; padding: 24px 1rem;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 14px; color: #9ca3af;
+    }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
+    .footer-left { display: flex; align-items: center; gap: 6px; }
+    .footer-dot { color: #d1d5db; }
+    .footer-right { display: flex; align-items: center; gap: 4px; }
+    .heart { color: #f87171; font-size: 14px; }
+
+    /* ─── Scroll to top ─── */
+    .scroll-top {
+      position: fixed; bottom: 24px; right: 24px;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: white; border: 1px solid #e5e7eb;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; z-index: 40;
+      opacity: 0; transform: scale(0.8);
+      transition: all 0.2s ease;
+      color: #6b7280;
+    }
+    .scroll-top.visible { opacity: 1; transform: scale(1); }
+    .scroll-top:hover { color: #374151; border-color: #d1d5db; }
+    .scroll-top svg { width: 16px; height: 16px; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-inner">
+        <a href="#" class="logo">
+          <div class="logo-icon">/</div>
+          <span class="logo-text">/logs</span>
+        </a>
+        <nav class="nav">
+          <button class="tab-btn active" onclick="switchTab('tos')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+            <span class="tab-label">Terms of Use</span>
+          </button>
+          <button class="tab-btn" onclick="switchTab('privacy')">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            <span class="tab-label">Privacy Policy</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="content-wrap">
+
+        <!-- ═══ Terms of Use ═══ -->
+        <div id="tab-tos" class="tab-content active">
+          <div class="article">
+            <div class="hero">
+              <div class="hero-row">
+                <div class="hero-icon amber">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                </div>
+                <div>
+                  <h1 class="hero-title">Terms of Use</h1>
+                  <p class="hero-date">Last updated: August 19, 2026</p>
+                </div>
+              </div>
+              <div class="callout amber">
+                By accessing, purchasing from, or using <strong>/logs</strong>, you agree to these Terms of Use.
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">1</span>
+                <h2 class="section-title">Purchases</h2>
+              </div>
+              <div class="section-body">
+                <p>/logs may offer digital products and services, including digital subscriptions, digital goods, usernames, accounts, and other products or services.</p>
+                <p>All customers are responsible for providing correct information when placing an order.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num highlight">2</span>
+                <h2 class="section-title">No Refund Policy</h2>
+              </div>
+              <div class="section-body">
+                <p>Due to the nature of digital products, <strong>all sales are generally final</strong>.</p>
+                <p>Refunds will <strong>not</strong> be provided simply because:</p>
+                <ul class="bullet-list">
+                  <li>You changed your mind after purchasing.</li>
+                  <li>You no longer want or need the product.</li>
+                  <li>You made a purchase by mistake.</li>
+                  <li>You failed to read the product description before purchasing.</li>
+                  <li>You failed to use the product after successful delivery.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">3</span>
+                <h2 class="section-title">Refund Exceptions</h2>
+              </div>
+              <div class="section-body">
+                <p>A refund or replacement may be considered if:</p>
+                <ul class="bullet-list">
+                  <li>The purchased product was <strong>not delivered</strong>.</li>
+                  <li>The product was delivered with a <strong>verified defect or error</strong>.</li>
+                  <li>The delivered product is significantly different from what was advertised.</li>
+                  <li>/logs is unable to provide a working replacement or the promised service.</li>
+                </ul>
+                <p>Customers must contact /logs and provide relevant order information so the issue can be reviewed.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">4</span>
+                <h2 class="section-title">Digital Products</h2>
+              </div>
+              <div class="section-body">
+                <p>Some products may be delivered digitally and may be subject to limitations, expiration dates, third-party terms, or changes outside of /logs&apos; control.</p>
+                <p>Once a valid product has been delivered as described, the order is considered complete.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">5</span>
+                <h2 class="section-title">Platform Rules</h2>
+              </div>
+              <div class="section-body">
+                <p>All customers and members of <strong>/logs</strong> are required to follow the applicable rules and Terms of Service of any platform connected to or used with our services.</p>
+                <p>Customers are solely responsible for ensuring that their use of any purchased product or service complies with the applicable platform&apos;s rules.</p>
+                <div class="notice-box red">
+                  <p><strong>Notice:</strong> /logs does not guarantee that a product will remain available if a third-party platform removes, changes, restricts, suspends, or terminates a product or service due to its own policies or actions.</p>
+                </div>
+                <p>Violation of these rules may result in removal of access to /logs services without a refund.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">6</span>
+                <h2 class="section-title">Third-Party Services</h2>
+              </div>
+              <div class="section-body">
+                <p>Some products or services may involve third-party platforms or services. Any trademarks, names, or brands mentioned belong to their respective owners.</p>
+                <p>Unless explicitly stated otherwise, /logs is not affiliated with or endorsed by third-party platforms.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num highlight">7</span>
+                <h2 class="section-title">Chargebacks</h2>
+              </div>
+              <div class="section-body">
+                <p>Customers agree to contact <strong>/logs Support</strong> first if there is an issue with an order.</p>
+                <div class="notice-box red">
+                  <p>Fraudulent or abusive chargebacks may result in the customer being <strong>permanently banned</strong> from /logs and reported to the relevant payment provider where appropriate.</p>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">8</span>
+                <h2 class="section-title">Changes to These Terms</h2>
+              </div>
+              <div class="section-body">
+                <p>/logs may update these Terms of Use at any time.</p>
+                <p>Continued use of /logs after changes are made means that you accept the updated Terms.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">9</span>
+                <h2 class="section-title">Contact</h2>
+              </div>
+              <div class="section-body">
+                <p>For questions, order issues, replacements, or refund requests, please contact <strong>/logs Support</strong> through the official support channels.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- ═══ Privacy Policy ═══ -->
+        <div id="tab-privacy" class="tab-content">
+          <div class="article">
+            <div class="hero">
+              <div class="hero-row">
+                <div class="hero-icon green">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div>
+                  <h1 class="hero-title">Privacy Policy</h1>
+                  <p class="hero-date">Last updated: August 19, 2026</p>
+                </div>
+              </div>
+              <div class="callout green">
+                This Privacy Policy describes how /logs collects, uses, and protects your information when you use our services.
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">1</span>
+                <h2 class="section-title">Information We Collect</h2>
+              </div>
+              <div class="section-body">
+                <p>We may collect the following types of information:</p>
+                <ul class="bullet-list">
+                  <li><strong>Account information</strong> — such as your email address, display name, and usage preferences.</li>
+                  <li><strong>Payment information</strong> — necessary for processing purchases (handled securely through our payment providers).</li>
+                  <li><strong>Usage data</strong> — including how you interact with our services, features used, and purchase history.</li>
+                  <li><strong>Device information</strong> — such as IP address, browser type, device type, and operating system.</li>
+                  <li><strong>Cookies and tracking</strong> — to improve your experience and analyze service performance.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">2</span>
+                <h2 class="section-title">How We Use Your Information</h2>
+              </div>
+              <div class="section-body">
+                <p>We use the information we collect to:</p>
+                <ul class="bullet-list">
+                  <li>Provide, maintain, and improve our services.</li>
+                  <li>Process orders and deliver purchased products.</li>
+                  <li>Send order confirmations, receipts, and support messages.</li>
+                  <li>Respond to your questions and provide customer support.</li>
+                  <li>Detect, investigate, and prevent fraud or abuse.</li>
+                  <li>Comply with legal obligations.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">3</span>
+                <h2 class="section-title">Data Sharing</h2>
+              </div>
+              <div class="section-body">
+                <p>We do <strong>not</strong> sell your personal information to third parties.</p>
+                <p>We may share information with trusted service providers who assist us in operating our services (e.g., payment processing, hosting), subject to confidentiality agreements.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">4</span>
+                <h2 class="section-title">Data Retention</h2>
+              </div>
+              <div class="section-body">
+                <p>We retain your information for as long as your account is active or as needed to provide services. You may request deletion of your data at any time by contacting /logs Support.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num highlight">5</span>
+                <h2 class="section-title">Data Security</h2>
+              </div>
+              <div class="section-body">
+                <p>We implement industry-standard security measures to protect your information, including:</p>
+                <ul class="bullet-list">
+                  <li>Encryption of data in transit (TLS 1.3).</li>
+                  <li>Secure payment processing through trusted providers.</li>
+                  <li>Regular security reviews and access controls.</li>
+                </ul>
+                <p>However, no method of transmission over the Internet is 100% secure.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">6</span>
+                <h2 class="section-title">Your Rights</h2>
+              </div>
+              <div class="section-body">
+                <p>Depending on your jurisdiction, you may have the right to:</p>
+                <ul class="bullet-list">
+                  <li>Access your personal data.</li>
+                  <li>Request correction of inaccurate data.</li>
+                  <li>Request deletion of your data.</li>
+                  <li>Object to or restrict processing.</li>
+                  <li>Data portability.</li>
+                  <li>Withdraw consent at any time.</li>
+                </ul>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">7</span>
+                <h2 class="section-title">Third-Party Links</h2>
+              </div>
+              <div class="section-body">
+                <p>Our services may contain links to third-party websites. We are not responsible for the privacy practices of these external sites. We encourage you to review their privacy policies.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">8</span>
+                <h2 class="section-title">Children&apos;s Privacy</h2>
+              </div>
+              <div class="section-body">
+                <p>Our services are not intended for children under the age of 13. We do not knowingly collect personal information from children under 13.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">9</span>
+                <h2 class="section-title">Changes to This Policy</h2>
+              </div>
+              <div class="section-body">
+                <p>We may update this Privacy Policy from time to time. We will notify you of material changes. Your continued use of /logs after changes constitutes acceptance.</p>
+              </div>
+            </section>
+
+            <section>
+              <div class="section-header">
+                <span class="section-num default">10</span>
+                <h2 class="section-title">Contact</h2>
+              </div>
+              <div class="section-body">
+                <p>If you have any questions about this Privacy Policy, please contact <strong>/logs Support</strong> through the official support channels.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span>© 2025 /logs</span>
+          <span class="footer-dot">·</span>
+          <span>All rights reserved.</span>
+        </div>
+        <div class="footer-right">
+          <span>Made with</span>
+          <span class="heart">♥</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      event.currentTarget.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', function() {
+      var btn = document.getElementById('scrollTopBtn');
+      if (window.scrollY > 400) {
+        btn.classList.add('visible');
+      } else {
+        btn.classList.remove('visible');
+      }
+    });
+  </script>
+</body>
+</html>
